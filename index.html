@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">To-Do List Manager</h1>
+        <p class="subtitle">Keep your day organized with a clean, simple task list.</p>
+      </header>
+
+      <main class="card" aria-label="To-do list manager">
+        <section class="composer" aria-label="Add a task">
+          <label class="sr-only" for="taskInput">Task</label>
+          <input
+            id="taskInput"
+            class="input"
+            type="text"
+            placeholder="Type a task and press Enter…"
+            autocomplete="off"
+            maxlength="140"
+          />
+          <button id="addBtn" class="btn btn-primary" type="button">Add Task</button>
+        </section>
+
+        <section class="listWrap" aria-label="Task list">
+          <div id="emptyState" class="empty" role="status" aria-live="polite">
+            No tasks yet. Add your first one above.
+          </div>
+          <ul id="taskList" class="list" aria-label="Tasks"></ul>
+        </section>
+
+        <footer class="footer" aria-label="Task statistics">
+          <div class="stats">
+            <div class="stat">
+              <span class="statLabel">Total</span>
+              <span id="totalCount" class="statValue">0</span>
+            </div>
+            <div class="stat">
+              <span class="statLabel">Completed</span>
+              <span id="completedCount" class="statValue">0</span>
+            </div>
+            <div class="stat">
+              <span class="statLabel">Remaining</span>
+              <span id="remainingCount" class="statValue">0</span>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <div id="reminder" class="modal" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" hidden>
+      <div class="modalCard" role="document">
+        <h2 id="reminderTitle" class="modalTitle">Reminder</h2>
+        <p class="modalText">You still have pending tasks today!</p>
+        <div class="modalActions">
+          <button id="reminderOk" class="btn btn-primary" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
